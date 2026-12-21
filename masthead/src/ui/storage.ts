@@ -14,6 +14,7 @@ const DRAFT = "masthead.draft.v1";
 
 export function loadSettings(): Settings {
   const d: Settings = { apiKey: "", model: "claude-opus-5-5", imageSource: "web", unsplashKey: "" };
+  if (import.meta.env.VITE_DEMO === "1") return { ...d, imageSource: "art" };
   try {
     return { ...d, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
   } catch {
@@ -22,7 +23,11 @@ export function loadSettings(): Settings {
 }
 
 export function saveSettings(s: Settings) {
-  localStorage.setItem(KEY, JSON.stringify(s));
+  try {
+    localStorage.setItem(KEY, JSON.stringify(s));
+  } catch {
+    // Storage can be unavailable (private mode, sandboxed frames).
+  }
 }
 
 export interface Edits {

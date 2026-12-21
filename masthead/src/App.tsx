@@ -8,6 +8,9 @@ import { byId, recommend, TEMPLATES } from "./templates";
 import { decodeSnapshot, encodeSnapshot, loadDraft, loadSettings, saveDraft, saveSettings, type Edits, type Settings } from "./ui/storage";
 import { SettingsPanel } from "./ui/SettingsPanel";
 
+/** Hosted demo build: no network calls, so no photo search, Claude, share links or print. */
+const DEMO = import.meta.env.VITE_DEMO === "1";
+
 const initial = (() => {
   const shared = decodeSnapshot(location.hash);
   if (shared) return { snap: shared, shared: true };
@@ -142,15 +145,19 @@ export default function App() {
               Reader view
             </button>
           )}
-          <button className="btn ghost" onClick={share}>
-            Share link
-          </button>
-          <button className="btn ghost" onClick={() => window.print()}>
-            Print / PDF
-          </button>
-          <button className="btn ghost icon" title="Settings" onClick={() => setShowSettings(true)}>
-            ⚙
-          </button>
+          {!DEMO && (
+            <>
+              <button className="btn ghost" onClick={share}>
+                Share link
+              </button>
+              <button className="btn ghost" onClick={() => window.print()}>
+                Print / PDF
+              </button>
+              <button className="btn ghost icon" title="Settings" onClick={() => setShowSettings(true)}>
+                ⚙
+              </button>
+            </>
+          )}
         </div>
       </header>
 
@@ -182,6 +189,12 @@ export default function App() {
               <textarea value={text} onChange={(e) => onText(e.target.value)} spellCheck={false} placeholder="Paste a wall of text from Claude or any chatbot…" />
             </label>
 
+            {DEMO ? (
+              <p className="hint">
+                This hosted demo lays text out offline, with generated art in place of photos. Run Masthead yourself to get photo search, share
+                links, print to PDF and editing by Claude.
+              </p>
+            ) : (
             <div className="ai">
               <button className="btn primary" onClick={runClaude} disabled={busy || !text.trim()}>
                 {busy ? "Editing…" : aiDoc ? "✦ Re-edit with Claude" : "✦ Edit with Claude"}
@@ -205,6 +218,7 @@ export default function App() {
               </p>
               {error && <p className="err">{error}</p>}
             </div>
+            )}
 
             <details className="tweaks">
               <summary>Fine-tune the headline</summary>

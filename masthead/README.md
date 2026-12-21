@@ -52,6 +52,14 @@ npm run build
 static host (GitHub Pages, Netlify, Cloudflare Pages, S3, or a folder on your
 own server). There's no server code and nothing to configure.
 
+To build a demo that makes no network calls (no photo search, Claude, share links
+or print, and generated art in place of photos), for hosts that block outside
+requests:
+
+```bash
+VITE_DEMO=1 npx vite build --outDir dist-demo
+```
+
 ## Features
 
 - **Paste markdown or plain text.** Masthead strips chatbot filler ("Great
