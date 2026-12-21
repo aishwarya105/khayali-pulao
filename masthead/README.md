@@ -29,6 +29,39 @@ headline, dek and kicker by hand.
 The kinds it detects are essay, explainer, how-to, recipe, travel, comparison,
 list, Q&A, code, timeline, report, advice, plan, profile, creative and short.
 
+## Video summaries on a phone
+
+Summaries of videos (the kind an assistant writes under a video, with
+timestamps like `(1:29-2:27)`) get their own treatment. Masthead finds the
+chapters and their timecodes, works out what kind of video it is (interview,
+talk show, performance, lessons, explainer, film breakdown, house tour or
+profile), writes a headline from the lead sentence, and turns every timestamp
+into a chip you can tap.
+
+![Five of the twenty summaries in phone mock-ups](docs/phones-1.jpg)
+
+**Phone preview** (top bar, or `#phones`) shows 20 real summaries in phone
+mock-ups sized to a real "ask about this video" sheet. The video takes the top
+third, and the summary gets about 390×375 points of reading room. Eight layouts
+are made for that space. Because the video is already the picture, they rely on
+type, colour and a chapter bar instead of photos:
+
+| Layout | Used for |
+| --- | --- |
+| Rundown | explainers, reviews, podcasts |
+| Conversation | interviews |
+| Late Night | talk shows and junkets |
+| Lessons | advice, how-tos, frameworks |
+| Setlist | performances (pulls out the track list) |
+| Scene Study | film and scene breakdowns |
+| House Tour | home and studio tours |
+| Spotlight | profiles |
+
+Each phone has a **Plain** switch to compare the layout with the answer as it
+reads today. Tapping a time moves the playhead and lights up that chapter. You
+can paste your own summary under "Try your own summary". The layouts live in
+`src/pane/`.
+
 ## Run it
 
 You need Node 20.19+ or 22.12+.

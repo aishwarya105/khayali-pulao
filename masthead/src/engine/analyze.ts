@@ -3,10 +3,11 @@
 // stats, steps, lists, Q&A, timelines, tables. No network, no key.
 
 import { marked, type Token, type Tokens } from "marked";
-import type { Block, EditorialDoc, Item, Kind, Section, Stat, TimelineEvent } from "./types";
+import type { Chapter, VideoInfo, VideoType, Block, EditorialDoc, Item, Kind, Section, Stat, TimelineEvent } from "./types";
 import { sanitizeInline, stripTags } from "./sanitize";
+import { allRanges, chipTimes, countGroups, groupRe, stripTimes, type Range } from "./timecode";
 
-const inline = (s: string) => sanitizeInline(marked.parseInline(s, { async: false }) as string);
+const inline = (s: string) => chipTimes(sanitizeInline(marked.parseInline(s, { async: false }) as string));
 const plain = (html: string) => stripTags(html).replace(/\s+/g, " ").trim();
 
 const PREAMBLE =
@@ -86,7 +87,8 @@ function toBlocks(tokens: Token[]): Block[] {
 export function sentences(text: string): string[] {
   return text
     .replace(/\s+/g, " ")
-    .split(/(?<=[.!?])\s+(?=[A-Z"“'(\d])/)
+    // Not after titles and abbreviations: "Dr. Doom", "Robert Downey Jr. And…", "the U.S. Senate".
+    .split(/(?<=[.!?])(?<!\b(?:Dr|Mr|Mrs|Ms|Jr|Sr|St|Prof|Gen|Gov|Sen|Rep|vs|No|Inc|Co|Ltd|Mt|Ft|U\.S|U\.K|e\.g|i\.e|a\.m|p\.m)\.)\s+(?=[A-Z"“'(\d])/)
     .map((s) => s.trim())
     .filter(Boolean);
 }
@@ -227,6 +229,7 @@ function detectKind(
     profile: 0,
     creative: 0,
     short: 0,
+    video: -99,
   };
   s.recipe += (f.ingredients >= 3 ? 7 : 0) + count(/\b(tbsp|tsp|tablespoons?|teaspoons?|cups?|grams?|oven|bake|simmer|preheat|whisk|minced|chopped|sauté|serves|knead|dough|fold in|season)\b/g, t) * 0.8;
   s.recipe += /\b(recipe|cook|bake|make .* (dinner|bread|cake|sauce))\b/.test(p) ? 5 : 0;
@@ -278,6 +281,7 @@ export const KIND_LABEL: Record<Kind, string> = {
   profile: "Profile",
   creative: "Fiction & Verse",
   short: "In Brief",
+  video: "Watch Notes",
 };
 
 function titleCase(s: string): string {
@@ -557,7 +561,7 @@ export function analyze(raw: string, prompt = "", opts: { takeDek?: boolean } = 
   }
   if (days) meta.push({ value: String(days), label: days === 1 ? "day" : "days" });
 
-  return {
+  const doc: EditorialDoc = {
     kind,
     kicker: KIND_LABEL[kind],
     headline,
@@ -580,6 +584,9 @@ export function analyze(raw: string, prompt = "", opts: { takeDek?: boolean } = 
     wordCount: words,
     source: "offline",
   };
+  // Summaries of videos cite timecodes all through: give them their own shape.
+  if (countGroups(text) >= 3) return asVideo(doc, tokens, text, prompt, takeDek, !!headline && !!start);
+  return doc;
 }
 
 export function blockPlain(b: Block): string {
@@ -616,4 +623,168 @@ function imageQueries(kw: string[], headline: string): string[] {
   const base = h.length ? h.slice(0, 2).join(" ") : kw.slice(0, 2).join(" ");
   const qs = [base, ...kw.slice(0, 10)];
   return [...new Set(qs.filter(Boolean))];
+}
+
+// ---------- video summaries ----------
+
+const VIDEO_LABEL: Record<VideoType, string> = {
+  interview: "In Conversation",
+  talkshow: "Late Night",
+  performance: "Live",
+  lessons: "The Lessons",
+  breakdown: "Scene Study",
+  tour: "At Home",
+  profile: "Profile",
+  explainer: "Explainer",
+};
+
+function videoType(lead: string, all: string): VideoType {
+  const t = lead.toLowerCase();
+  const a = all.toLowerCase();
+  if (/tiny desk|\bperforms?\b|\bconcert\b/.test(t) || /\bset ?list\b/.test(a)) return "performance";
+  if (/\b(home|house|apartment) tour\b|\btour of (her|his|their|the) /.test(t)) return "tour";
+  if (/breaks down a scene|\bscene from\b|\bdirector\b/.test(t)) return "breakdown";
+  if (/\bprofile\b/.test(t)) return "profile";
+  if (/kimmel|fallon|colbert|hot ones|late night|tonight show|co-stars|kitchen studio|\bstars\b/.test(t)) return "talkshow";
+  if (/\b(advice|lessons|tips|introduces|workflow|argues|strategies|habits|rules)\b/.test(t)) return "lessons";
+  if (/\b(explains|breaks down|concepts|year-in-review|tests|hands-on|reviews?)\b/.test(t)) return "explainer";
+  return "interview";
+}
+
+/** "Jimmy Kimmel welcomes X and Y to promote Z, covering…" → "Jimmy Kimmel Welcomes X and Y" */
+export function headlineFromLead(lead: string): string {
+  let h = sentences(stripTimes(lead).replace(/\s+/g, " ").trim())[0] ?? "";
+  h = h
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\s*[—–]\s*[^—–]+?\s*[—–]\s*/g, " ")
+    .replace(/^in (this|the|a|an) [^,]{3,90},\s*/i, "")
+    .replace(/^(the|this) (video|episode|talk|clip|segment|lecture|conversation) (breaks down|explains|covers|explores|walks through|looks at)\s+/i, "")
+    .replace(/^speaker\s+(?=[A-Z])/, "")
+    .replace(/[.!]$/, "")
+    .trim();
+  const MAX = 80;
+  const cut = (re: RegExp) => {
+    if (h.length <= MAX) return;
+    const m = re.exec(h);
+    if (m && m.index >= 25) h = h.slice(0, m.index);
+  };
+  cut(/,\s+(?:a|an|covering|featuring|emphasizing|explaining|breaking down|backed by|designed with|showing|highlighting|including|where|which|who)\s/i);
+  cut(/\s(?:to promote|to share|to compete|to raise|for a few|about|over a|while|backed by|drawn from|inspired by|alongside|with)\s/i);
+  if (h.length > MAX) {
+    const m = h.match(/^.{3,60}?\s(?:argues|says|explains|believes|contends|suggests)\s(that|why|how)\s(.+)$/i);
+    if (m) h = (m[1].toLowerCase() === "that" ? "" : m[1] + " ") + m[2];
+  }
+  cut(/,\s(?!\d)/);
+  h = h.trim();
+  return h ? titleCase(h[0].toUpperCase() + h.slice(1)) : "";
+}
+
+function videoSource(lead: string): string {
+  const m =
+    lead.match(/\bepisode of \*?([^,*(]+?)\*?(?:,|\s\(|$)/i) ??
+    lead.match(/^in (?:this|the) (?:\w+ annual )?\*?([A-Z0-9][^,*]{2,40}?)\*? (?:profile|segment|special|interview)\b/i) ??
+    lead.match(/\b(Tiny Desk|Hot Ones|60 Minutes)\b/);
+  return m ? m[1].trim() : "";
+}
+
+function asVideo(doc: EditorialDoc, tokens: Token[], text: string, prompt: string, takeDek: boolean, hadHeadline: boolean): EditorialDoc {
+  // Lead: the opening paragraph(s) before the first list or heading.
+  let leadMd = "";
+  let group = "";
+  const chapters: Chapter[] = [];
+  const firstList = tokens.findIndex((t) => t.type === "list" || t.type === "heading");
+  const titleRe = new RegExp(String.raw`^(\*\*[^*]+\*\*)` + groupRe().source.replace(/^\\s\*/, String.raw`\s*`) + String.raw`\s*:?\s*`);
+  const addItem = (md: string) => {
+    const ranges: Range[] = allRanges(md);
+    // A title's own timecodes and the trailing ones belong to the chapter, not the prose.
+    const tail: Range[] = [];
+    let m = md.replace(titleRe, (all, t) => (tail.push(...allRanges(all)), `${t}: `));
+    m = m.replace(new RegExp(groupRe().source + String.raw`\s*([.;]?)\s*$`), (all, _g, end) => (tail.push(...allRanges(all)), end));
+    const it = splitLead(inline(m.trim()));
+    chapters.push({ title: it.title, body: it.body, group, ranges, tail, start: ranges.length ? Math.min(...ranges.map((r) => r[0])) : -1 });
+  };
+  tokens.forEach((tk, i) => {
+    if (tk.type === "paragraph") {
+      const p = tk as Tokens.Paragraph;
+      if (/^\*\*[^*]+\*\*:?\s*$/.test(p.text.trim())) group = inline(p.text.replace(/[:*\s]+$/, "").replace(/^\*\*/, ""));
+      else if (i < firstList || firstList < 0) leadMd += (leadMd ? " " : "") + p.text;
+      else addItem(p.text);
+    } else if (tk.type === "heading") group = inline((tk as Tokens.Heading).text);
+    else if (tk.type === "list") (tk as Tokens.List).items.forEach((li) => addItem(li.text.split("\n")[0]));
+  });
+  if (!chapters.length) return doc;
+
+  const leadPlain = plain(inline(leadMd));
+  const allR = allRanges(text);
+  const duration = Math.max(60, ...allR.map((r) => r[1]));
+  // Chapters without a timecode inherit their neighbour's place.
+  chapters.forEach((c, i) => c.start < 0 && (c.start = i ? chapters[i - 1].start : 0));
+
+  const TITLE_WORDS =
+    /\b(war|times|committee|extravaganza|avengers|holiday|sunrise|essentials|park|fields|fair|applications|initiative|deepmind|labs|bible|stone|doomsday|podcast|show|night|studio|kitchen|messiah|part|series|concert|desk|news|club|museum|books?|records|festival|university|institute|foundation|company|google|openai|anthropic|enough|edge|minutes|ones|bomb|dab|sauce)\b/i;
+  const cast = [...new Set([...text.matchAll(/(?<![*\w])\*([A-Z][^*:\n]{2,40}?)\*(?!\*)/g)].map((m) => m[1].trim()))]
+    .filter((n) => /^[A-Z][\w'.-]*(?:\s(?:[A-Z][\w'.-]*|de|da|van|von)){1,3}$/.test(n) && !TITLE_WORDS.test(n) && !/^The\s/.test(n))
+    .slice(0, 10);
+  const leadAt = leadMd ? text.indexOf(leadMd) : -1;
+  const chapterMd = leadAt >= 0 ? text.slice(leadAt + leadMd.length) : text;
+  const tracks = [...chapterMd.matchAll(new RegExp(String.raw`"([^"]{2,50}?),?"[^"()]{0,40}?` + groupRe().source.replace(/^\\s\*/, ""), "g"))].map((m) => ({
+    title: m[1],
+    ranges: allRanges(`(${m[2]})`),
+  }));
+
+  const firstBody = plain(chapters[0].body);
+  const type = videoType(leadPlain || firstBody, text);
+  if (type !== "performance") tracks.length = 0;
+  const video: VideoInfo = {
+    type,
+    chapters,
+    leadRanges: allRanges(leadMd),
+    duration,
+    cast,
+    tracks,
+    source: videoSource(leadMd),
+    lead: leadPlain,
+  };
+
+  const headline = hadHeadline ? doc.headline : prompt.trim() ? doc.headline : headlineFromLead(leadPlain || firstBody) || doc.headline;
+  const sections = chapters.map((c) => ({ heading: c.title, blocks: [{ t: "p" as const, html: c.body }] }));
+  const chapterPlain = chapters.map((c) => plain(c.body));
+  const dek = takeDek ? deckAfter(headline, leadPlain) : doc.dek;
+  return {
+    ...doc,
+    kind: "video",
+    kicker: VIDEO_LABEL[type],
+    headline,
+    dek,
+    sections,
+    items: chapters.map((c) => ({ title: c.title, body: c.body })),
+    steps: [],
+    qa: [],
+    timeline: chapters.map((c) => ({ date: fmtClock(c.start), title: c.title, body: c.body })),
+    pullQuotes: pickPullQuotes(chapterPlain, new Set(sentences(dek)), []),
+    takeaways: [],
+    meta: [{ value: `${Math.round(duration / 60)} min`, label: "video" }],
+    video,
+  };
+}
+
+function fmtClock(s: number): string {
+  const m = Math.floor(s / 60);
+  return `${m}:${String(Math.round(s % 60)).padStart(2, "0")}`;
+}
+
+/** The lead minus the words the headline already says: "…Glasses for a few weeks and…" → "For a few weeks and…". */
+function deckAfter(headline: string, lead: string): string {
+  const words = headline.split(/\s+/).filter(Boolean).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (words.length < 3) return lead;
+  const m = new RegExp(words.join("[\\s\\W]+"), "i").exec(lead);
+  if (!m) return lead;
+  let rest = lead
+    .slice(m.index + m[0].length)
+    .replace(/^\s*\([^)]*\)/, "")
+    .replace(/^[\s,;:.—–-]+/, "")
+    .replace(/^and\s+/i, "");
+  if (rest.length < 30) return "";
+  rest = rest[0].toUpperCase() + rest.slice(1);
+  return /[.!?]$/.test(rest) ? rest : rest + ".";
 }

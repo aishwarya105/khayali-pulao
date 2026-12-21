@@ -1,5 +1,6 @@
 import LZString from "lz-string";
 import type { EditorialDoc } from "../engine/types";
+import { deepSanitize } from "../engine/sanitize";
 import type { ImageSource } from "../engine/images";
 
 export interface Settings {
@@ -58,7 +59,10 @@ export function decodeSnapshot(hash: string): Snapshot | null {
   if (!m) return null;
   try {
     const j = JSON.parse(LZString.decompressFromEncodedURIComponent(m[1]) ?? "");
-    return j?.v === 1 && typeof j.text === "string" ? j : null;
+    if (!(j?.v === 1 && typeof j.text === "string")) return null;
+    // A shared link is someone else's content: never trust its markup.
+    const images = Object.fromEntries(Object.entries(j.images ?? {}).filter(([, u]) => typeof u === "string" && /^https:\/\//.test(u)));
+    return { ...j, doc: j.doc ? deepSanitize(j.doc) : null, edits: j.edits ? deepSanitize(j.edits) : undefined, images };
   } catch {
     return null;
   }

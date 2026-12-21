@@ -2,7 +2,7 @@
 // made, so everything rendered with dangerouslySetInnerHTML passes through here.
 
 const ALLOWED = new Set([
-  "B", "STRONG", "I", "EM", "CODE", "A", "BR", "S", "DEL", "SUP", "SUB", "MARK", "U", "SMALL",
+  "B", "STRONG", "I", "EM", "CODE", "A", "BR", "S", "DEL", "SUP", "SUB", "MARK", "U", "SMALL", "SPAN",
 ]);
 
 let parser: DOMParser | null = null;
@@ -20,6 +20,13 @@ function clean(node: Node, out: Document): Node | null {
     return frag;
   }
   const copy = out.createElement(el.tagName.toLowerCase());
+  if (el.tagName === "SPAN") {
+    // Only our own timecode chips keep their attributes.
+    const cls = el.getAttribute("class");
+    if (cls === "tc" || cls === "tcs") copy.setAttribute("class", cls);
+    const t = el.getAttribute("data-t");
+    if (cls === "tc" && t && /^\d{1,6}$/.test(t)) copy.setAttribute("data-t", t);
+  }
   if (el.tagName === "A") {
     const href = el.getAttribute("href") ?? "";
     if (/^(https?:|mailto:)/i.test(href)) {
@@ -52,6 +59,7 @@ export function escapeHtml(s: string): string {
 
 export function stripTags(html: string): string {
   return html
+    .replace(/\s?<span class="tcs">(?:<span class="tc"[^>]*>[^<]*<\/span>)*<\/span>/g, "")
     .replace(/<[^>]*>/g, "")
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
@@ -59,4 +67,21 @@ export function stripTags(html: string): string {
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&nbsp;/g, " ");
+}
+
+/**
+ * Re-clean every string in a document that came from outside this browser
+ * (a share link). Strings with markup are sanitized; plain ones are kept as is
+ * (React escapes them where they're shown as text).
+ */
+export function deepSanitize<T>(v: T): T {
+  if (typeof v === "string") return (/[<>]/.test(v) ? sanitizeInline(v) : v) as T;
+  if (Array.isArray(v)) return v.map(deepSanitize) as T;
+  if (v && typeof v === "object") {
+    const o: Record<string, unknown> = {};
+    // Code is shown as text, never as markup: leave it alone.
+    for (const [k, x] of Object.entries(v)) o[k] = k === "code" && typeof x === "string" ? x : deepSanitize(x);
+    return o as T;
+  }
+  return v;
 }

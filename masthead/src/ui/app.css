@@ -413,3 +413,8 @@ textarea {
     print-color-adjust: exact;
   }
 }
+
+.gal-wrap {
+  display: block;
+  overflow: auto;
+}

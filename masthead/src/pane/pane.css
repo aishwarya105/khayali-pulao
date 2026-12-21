@@ -1,0 +1,637 @@
+/* Phone-pane layouts. Sized in px for a ~390pt-wide, ~375pt-tall window. */
+.pm {
+  --pad: 18px;
+  --chip-bg: #111;
+  --chip-fg: #fff;
+  --bar-a: #111;
+  --bar-b: #555;
+  --bar-fg: #fff;
+  --on: rgba(0, 0, 0, 0.06);
+  font: 15px/1.5 Inter, system-ui, sans-serif;
+  color: var(--ink, #111);
+  background: var(--paper, #fff);
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+.pm h1,
+.pm h2,
+.pm h3,
+.pm p,
+.pm ol,
+.pm blockquote {
+  margin: 0;
+}
+.pm ol {
+  list-style: none;
+  padding: 0;
+}
+.pm header {
+  padding: 16px var(--pad) 16px;
+}
+.pm h1 {
+  text-wrap: balance;
+}
+.pm .dek {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.pm .tcs {
+  display: inline;
+}
+.pm .tc {
+  display: inline-block;
+  font: 600 11.5px/1 "IBM Plex Mono", ui-monospace, monospace;
+  padding: 4px 6px;
+  margin: 3px 4px 0 0;
+  border-radius: 4px;
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  cursor: pointer;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.pm [data-t] {
+  cursor: pointer;
+}
+.pm [data-r] {
+  transition: background-color 0.3s;
+}
+.pm [data-r].on {
+  background-color: var(--on);
+}
+.pm .cbar {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  margin: 0 var(--pad) 6px;
+}
+.pm .cbar-s {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  font: 700 10px/1 Inter, sans-serif;
+  color: var(--bar-fg);
+  background: var(--bar-a);
+}
+.pm .cbar-s:nth-child(even) {
+  background: var(--bar-b);
+}
+.pm .pm-group {
+  margin: 22px var(--pad) 2px;
+  font: 800 12px/1.3 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pm .pm-foot {
+  padding: 18px var(--pad) 26px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+.pm blockquote {
+  margin: 18px 0 4px;
+  padding: 14px 0;
+  border-top: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---- Rundown: broadcast red and black ---- */
+.p-rundown {
+  --chip-bg: #f1efe9;
+  --chip-fg: #c8261a;
+  --bar-a: #111;
+  --bar-b: #e8321e;
+  --on: #fff2ec;
+}
+.p-rundown .rd-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px/1 Inter, sans-serif;
+  color: #666;
+  margin-bottom: 12px;
+}
+.p-rundown .rd-kick {
+  background: #e8321e;
+  color: #fff;
+  padding: 5px 7px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.p-rundown h1 {
+  font: 400 26px/1.04 "Archivo Black", Inter, sans-serif;
+  letter-spacing: -0.01em;
+}
+.p-rundown .dek {
+  color: #3a3a3a;
+}
+.p-rundown .rd-list li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 4px;
+  padding: 16px var(--pad);
+  border-top: 1px solid #e6e3dc;
+}
+.p-rundown .rd-n {
+  font: 400 30px/0.9 Anton, Oswald, sans-serif;
+  color: #e8321e;
+}
+.p-rundown h3 {
+  font: 800 16.5px/1.25 Inter, sans-serif;
+  margin-bottom: 4px;
+}
+.p-rundown .rd-list p {
+  font-size: 14.5px;
+  color: #2b2b2b;
+}
+.p-rundown .pm-group {
+  color: #e8321e;
+}
+
+/* ---- Conversation: burgundy Q&A ---- */
+.p-convo {
+  --paper: #f3ece1;
+  --ink: #2b0f12;
+  --chip-bg: #6e1a24;
+  --chip-fg: #f3ece1;
+  --bar-a: #f3ece1;
+  --bar-b: #c9a9a0;
+  --bar-fg: #6e1a24;
+  --on: #e9dccb;
+}
+.p-convo header {
+  background: #6e1a24;
+  color: #f3ece1;
+  padding-bottom: 16px;
+  --chip-bg: #f3ece1;
+  --chip-fg: #6e1a24;
+}
+.p-convo .cv-kick {
+  font: italic 400 15px/1 "Instrument Serif", serif;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+.p-convo h1 {
+  font: 400 31px/1.02 "Instrument Serif", "DM Serif Display", serif;
+}
+.p-convo .cv-names {
+  margin-top: 10px;
+  font: 600 12px/1.4 Inter, sans-serif;
+  color: #e5b9b0;
+}
+.p-convo .dek {
+  font-family: "Libre Caslon Text", Georgia, serif;
+  font-size: 14px;
+  color: #f0dcd3;
+}
+.p-convo .cbar {
+  margin: 14px 0 0;
+}
+.p-convo .cv-body section {
+  padding: 16px var(--pad) 14px;
+  border-bottom: 1px solid #e0d2bf;
+}
+.p-convo h3 {
+  font: italic 400 22px/1.1 "Instrument Serif", serif;
+  color: #6e1a24;
+  margin-bottom: 6px;
+}
+.p-convo h3::before {
+  content: "Q. ";
+  font-style: normal;
+  opacity: 0.55;
+}
+.p-convo .cv-body p {
+  font: 14.5px/1.55 "Libre Caslon Text", Georgia, serif;
+}
+.p-convo blockquote {
+  font: italic 400 23px/1.12 "Instrument Serif", serif;
+  color: #6e1a24;
+  border-color: #6e1a24;
+}
+.p-convo .pm-group {
+  color: #6e1a24;
+}
+
+/* ---- Late Night: pop yellow ---- */
+.p-late {
+  --paper: #ffd400;
+  --chip-bg: #111;
+  --chip-fg: #ffd400;
+  --bar-a: #111;
+  --bar-b: #e4002b;
+  --on: #fff7c2;
+}
+.p-late .ln-kick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 800 11px/1 Inter, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.p-late .ln-kick span {
+  background: #111;
+  color: #ffd400;
+  padding: 5px 8px;
+  border-radius: 99px;
+}
+.p-late .ln-kick em {
+  font-style: normal;
+  color: #e4002b;
+}
+.p-late h1 {
+  font: 400 33px/0.95 Anton, "Bebas Neue", sans-serif;
+  text-transform: uppercase;
+}
+.p-late .ln-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.p-late .st {
+  font: 800 12px/1 Inter, sans-serif;
+  padding: 6px 9px;
+  border: 2px solid #111;
+  transform: rotate(-2deg);
+}
+.p-late .st.s0 {
+  background: #e4002b;
+  color: #fff;
+}
+.p-late .st.s1 {
+  background: #fff;
+  transform: rotate(1.5deg);
+}
+.p-late .st.s2 {
+  background: #111;
+  color: #ffd400;
+  transform: rotate(-1deg);
+}
+.p-late .dek {
+  font-weight: 500;
+}
+.p-late .ln-cards {
+  display: grid;
+  gap: 14px;
+  padding: 8px var(--pad) 0;
+}
+.p-late .ln-card {
+  position: relative;
+  background: #fff;
+  border: 2.5px solid #111;
+  box-shadow: 4px 4px 0 #111;
+  padding: 14px 14px 12px 50px;
+}
+.p-late .ln-card.on {
+  background: #fff7c2;
+}
+.p-late .ln-n {
+  position: absolute;
+  left: 11px;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e4002b;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 400 13px/1 "Rubik Mono One", sans-serif;
+}
+.p-late h3 {
+  font: 400 16px/1.2 "Archivo Black", sans-serif;
+  margin-bottom: 5px;
+}
+.p-late .ln-card p {
+  font-size: 14px;
+}
+
+/* ---- Lessons: Swiss numerals ---- */
+.p-lessons {
+  --chip-bg: #fff0e8;
+  --chip-fg: #c43a05;
+  --bar-a: #ff4f12;
+  --bar-b: #111;
+  --on: #fff3ec;
+}
+.p-lessons .ls-kick {
+  font: 700 12px/1 Inter, sans-serif;
+  color: #ff4f12;
+  margin-bottom: 10px;
+}
+.p-lessons .ls-kick b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 4px;
+  background: #ff4f12;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.p-lessons h1 {
+  font: 800 26px/1.08 Inter, sans-serif;
+  letter-spacing: -0.02em;
+}
+.p-lessons .dek {
+  color: #444;
+}
+.p-lessons .ls-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  padding: 18px var(--pad) 16px;
+  border-top: 2px solid #111;
+  margin: 0 0 0;
+}
+.p-lessons .ls-n {
+  grid-row: span 3;
+  font: 900 54px/0.8 Inter, sans-serif;
+  letter-spacing: -0.06em;
+  color: #ff4f12;
+}
+.p-lessons h3 {
+  font: 800 17px/1.2 Inter, sans-serif;
+  margin-bottom: 4px;
+}
+.p-lessons .ls-item p {
+  font-size: 14.5px;
+  color: #2a2a2a;
+}
+.p-lessons .pm-group {
+  background: #111;
+  color: #fff;
+  margin: 18px 0 0;
+  padding: 10px var(--pad);
+}
+
+/* ---- Setlist: album back cover ---- */
+.p-setlist {
+  --paper: #151413;
+  --ink: #efe6d6;
+  --chip-bg: #2a2724;
+  --chip-fg: #ff8a63;
+  --on: #26221f;
+}
+.p-setlist .sl-kick {
+  font: 600 12px/1 "IBM Plex Mono", monospace;
+  color: #ff6a3d;
+  margin-bottom: 4px;
+}
+.p-setlist .sl-name {
+  font: 400 92px/0.84 "Six Caps", "League Gothic", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.p-setlist .sl-sub {
+  margin-top: 6px;
+  font: italic 400 19px/1.15 Fraunces, Georgia, serif;
+  color: #d9cdb8;
+}
+.p-setlist .sl-head {
+  font: italic 900 28px/1.05 Fraunces, Georgia, serif;
+}
+.p-setlist .sl-tracks {
+  margin: 0 var(--pad);
+  border-top: 1px solid #3a3531;
+}
+.p-setlist .sl-tracks li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #3a3531;
+}
+.p-setlist .sl-n {
+  font: 400 24px/1 "Bebas Neue", sans-serif;
+  color: #ff6a3d;
+  min-width: 26px;
+}
+.p-setlist .sl-t {
+  font: 400 19px/1.15 Fraunces, Georgia, serif;
+}
+.p-setlist .sl-dots {
+  flex: 1;
+  border-bottom: 1px dotted #6b625a;
+  transform: translateY(-4px);
+}
+.p-setlist .sl-d {
+  font: 500 12px/1 "IBM Plex Mono", monospace;
+  color: #b8ab96;
+}
+.p-setlist .sl-dek {
+  padding: 16px var(--pad) 0;
+  color: #cfc4b2;
+  font-size: 14px;
+}
+.p-setlist .sl-notes {
+  padding: 8px var(--pad) 0;
+}
+.p-setlist .sl-notes h2 {
+  font: 600 11px/1 "IBM Plex Mono", monospace;
+  color: #ff6a3d;
+  margin: 14px 0 8px;
+}
+.p-setlist .sl-notes p {
+  font-size: 13.5px;
+  color: #cfc4b2;
+  margin-bottom: 10px;
+}
+
+/* ---- Scene study: sand and rust ---- */
+.p-scene {
+  --paper: #e9dcc3;
+  --ink: #2a1c10;
+  --chip-bg: rgba(168, 70, 29, 0.12);
+  --chip-fg: #8a3814;
+  --bar-a: #2a1c10;
+  --bar-b: #a8461d;
+  --bar-fg: #e9dcc3;
+  --on: #e1cfae;
+}
+.p-scene .sc-kick {
+  font: 600 12px/1 "Libre Caslon Text", serif;
+  font-style: italic;
+  color: #a8461d;
+  margin-bottom: 8px;
+}
+.p-scene h1 {
+  font: 600 24px/1.12 "Bodoni Moda", serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.p-scene .dek {
+  font: italic 14.5px/1.5 "Libre Caslon Text", Georgia, serif;
+}
+.p-scene .sc-cast {
+  margin-top: 10px;
+  font: 600 11.5px/1.4 Inter, sans-serif;
+  color: #7a5a3d;
+}
+.p-scene .sc-spine {
+  margin: 10px var(--pad) 0 calc(var(--pad) + 6px);
+  border-left: 2px solid #a8461d;
+}
+.p-scene .sc-spine section {
+  position: relative;
+  padding: 4px 0 20px 18px;
+}
+.p-scene .sc-spine section::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e9dcc3;
+  border: 2px solid #a8461d;
+}
+.p-scene .sc-tc {
+  font: 400 32px/1 "Bodoni Moda", serif;
+  color: #a8461d;
+}
+.p-scene h3 {
+  font: italic 600 18px/1.2 "Bodoni Moda", serif;
+  margin: 4px 0;
+}
+.p-scene .sc-spine p {
+  font: 14.5px/1.55 "Libre Caslon Text", Georgia, serif;
+}
+
+/* ---- House tour ---- */
+.p-tour {
+  --paper: #f2ede3;
+  --ink: #1e2a22;
+  --chip-bg: #e3dccd;
+  --chip-fg: #24402f;
+  --bar-a: #24402f;
+  --bar-b: #c4663c;
+  --on: #e9e2d2;
+}
+.p-tour .tr-kick {
+  font: italic 400 15px/1 Fraunces, serif;
+  color: #c4663c;
+  margin-bottom: 8px;
+}
+.p-tour h1 {
+  font: 600 26px/1.08 Fraunces, Georgia, serif;
+  color: #24402f;
+}
+.p-tour .tr-room {
+  padding: 16px var(--pad);
+  border-top: 1px solid #d8cfbd;
+}
+.p-tour .tr-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 11px/1 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c4663c;
+  margin-bottom: 6px;
+}
+.p-tour .tr-plan {
+  width: 18px;
+  height: 18px;
+  color: #24402f;
+}
+.p-tour h3 {
+  font: 400 21px/1.15 Fraunces, Georgia, serif;
+  color: #24402f;
+  margin-bottom: 4px;
+}
+.p-tour .tr-room p {
+  font-size: 14.5px;
+}
+.p-tour .tr-makers {
+  margin: 8px var(--pad) 0;
+  padding: 14px;
+  background: #24402f;
+  color: #f2ede3;
+}
+.p-tour .tr-makers h2 {
+  font: italic 400 17px/1 Fraunces, serif;
+  margin-bottom: 10px;
+}
+.p-tour .tr-makers p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.p-tour .tr-makers span {
+  font-size: 12.5px;
+  border: 1px solid rgba(242, 237, 227, 0.5);
+  padding: 3px 8px;
+  border-radius: 99px;
+}
+
+/* ---- Spotlight: glossy profile ---- */
+.p-spot {
+  --chip-bg: #fbe7e9;
+  --chip-fg: #b3121f;
+  --bar-a: #0c0c0c;
+  --bar-b: #d7192d;
+  --on: #fdf0f1;
+}
+.p-spot header {
+  background: #0c0c0c;
+  color: #fff;
+  padding-bottom: 18px;
+}
+.p-spot .sp-kick {
+  font: 700 11px/1 Inter, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff3b4e;
+  margin-bottom: 8px;
+}
+.p-spot .sp-name {
+  font: italic 500 50px/0.92 "Bodoni Moda", serif;
+  letter-spacing: -0.02em;
+}
+.p-spot .sp-rest {
+  margin-top: 8px;
+  font: 500 17px/1.25 "Bodoni Moda", serif;
+  color: #ddd;
+}
+.p-spot .sp-head {
+  font: italic 500 30px/1 "Bodoni Moda", serif;
+}
+.p-spot > .dek {
+  padding: 14px var(--pad) 12px;
+  font: 15px/1.5 "Libre Caslon Text", Georgia, serif;
+}
+.p-spot .sp-ch {
+  padding: 16px var(--pad);
+  border-top: 1px solid #e8e8e8;
+}
+.p-spot .sp-n {
+  font: italic 600 13px/1 "Bodoni Moda", serif;
+  color: #d7192d;
+}
+.p-spot h3 {
+  font: 600 20px/1.15 "Bodoni Moda", serif;
+  margin: 4px 0 6px;
+}
+.p-spot .sp-ch p {
+  font: 14.5px/1.55 "Libre Caslon Text", Georgia, serif;
+}
+.p-spot blockquote {
+  font: italic 500 22px/1.15 "Bodoni Moda", serif;
+  color: #d7192d;
+  border: 0;
+  border-left: 3px solid #d7192d;
+  padding: 2px 0 2px 12px;
+}
+.pm .tcs .tc:last-child {
+  margin-right: 0;
+}

@@ -7,6 +7,7 @@ import { ImagesContext } from "./templates/kit";
 import { byId, recommend, TEMPLATES } from "./templates";
 import { decodeSnapshot, encodeSnapshot, loadDraft, loadSettings, saveDraft, saveSettings, type Edits, type Settings } from "./ui/storage";
 import { SettingsPanel } from "./ui/SettingsPanel";
+import PhoneGallery from "./pane/PhoneGallery";
 
 /** Hosted demo build: no network calls, so no photo search, Claude, share links or print. */
 const DEMO = import.meta.env.VITE_DEMO === "1";
@@ -28,6 +29,21 @@ export default function App() {
   const [images, setImages] = useState<Record<string, string>>(initial.snap.images ?? {});
   const [shuffles, setShuffles] = useState<Record<string, number>>({});
   const [settings, setSettings] = useState<Settings>(loadSettings);
+  // #phones shows every video summary in a phone mock-up.
+  const [phones, setPhones] = useState(() => location.hash === "#phones");
+  useEffect(() => {
+    const on = () => setPhones(location.hash === "#phones");
+    addEventListener("hashchange", on);
+    return () => removeEventListener("hashchange", on);
+  }, []);
+  const goPhones = (v: boolean) => {
+    setPhones(v);
+    try {
+      history.replaceState(null, "", v ? "#phones" : location.pathname + location.search);
+    } catch {
+      /* sandboxed frames may refuse; the view still switches */
+    }
+  };
   const [showSettings, setShowSettings] = useState(false);
   const [reading, setReading] = useState(initial.shared);
   const [busy, setBusy] = useState(false);
@@ -136,7 +152,10 @@ export default function App() {
           <span className="tag">text → magazine</span>
         </div>
         <div className="bar-actions">
-          {reading ? (
+          <button className={`btn ${phones ? "" : "ghost"}`} onClick={() => goPhones(!phones)}>
+            {phones ? "Back to studio" : "Phone preview"}
+          </button>
+          {phones ? null : reading ? (
             <button className="btn" onClick={() => setReading(false)}>
               Open in editor
             </button>
@@ -145,7 +164,7 @@ export default function App() {
               Reader view
             </button>
           )}
-          {!DEMO && (
+          {!DEMO && !phones && (
             <>
               <button className="btn ghost" onClick={share}>
                 Share link
@@ -161,6 +180,11 @@ export default function App() {
         </div>
       </header>
 
+      {phones ? (
+        <div className="work gal-wrap">
+          <PhoneGallery />
+        </div>
+      ) : (
       <div className="work">
         {!reading && (
           <aside className="panel" data-noprint>
@@ -274,6 +298,7 @@ export default function App() {
           </div>
         </main>
       </div>
+      )}
 
       {showSettings && (
         <SettingsPanel

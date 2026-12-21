@@ -31,7 +31,8 @@ export type Kind =
   | "plan"
   | "profile"
   | "creative"
-  | "short";
+  | "short"
+  | "video";
 
 export interface Item {
   title: string; // inline html
@@ -47,6 +48,29 @@ export interface TimelineEvent {
   date: string;
   title: string;
   body: string;
+}
+
+/** A chapter of a video summary: one bullet, with the timecodes it cites. */
+export interface Chapter {
+  title: string; // inline html
+  body: string; // inline html; inner timecodes are chips
+  group: string; // the heading it sat under, if any
+  ranges: [number, number][]; // every timecode the chapter cites
+  tail: [number, number][]; // the ones not already shown inline in the body
+  start: number; // seconds
+}
+
+export type VideoType = "interview" | "talkshow" | "performance" | "lessons" | "breakdown" | "tour" | "profile" | "explainer";
+
+export interface VideoInfo {
+  type: VideoType;
+  chapters: Chapter[];
+  leadRanges: [number, number][];
+  duration: number; // seconds, from the latest timecode
+  cast: string[]; // names and titles set in italics
+  tracks: { title: string; ranges: [number, number][] }[]; // songs, for performances
+  source: string; // "60 Minutes", "Tiny Desk"… when the summary names it
+  lead: string; // the opening sentence(s), plain
 }
 
 export interface EditorialDoc {
@@ -71,6 +95,7 @@ export interface EditorialDoc {
   meta: Stat[];
   wordCount: number;
   source: "offline" | "claude";
+  video?: VideoInfo;
 }
 
 export interface TemplateProps {

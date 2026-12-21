@@ -256,3 +256,16 @@
     display: none;
   }
 }
+
+/* Video timecodes inside the text. */
+.mag .tcs {
+  white-space: nowrap;
+}
+.mag .tc {
+  font: 600 0.78em/1 "IBM Plex Mono", ui-monospace, monospace;
+  padding: 0.15em 0.35em;
+  margin-left: 0.2em;
+  border-radius: 3px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  vertical-align: 0.08em;
+}
