@@ -42,20 +42,26 @@ into a chip you can tap.
 
 **Phone preview** (top bar, or `#phones`) shows 20 real summaries in phone
 mock-ups sized to a real "ask about this video" sheet. The video takes the top
-third, and the summary gets about 390×375 points of reading room. Eight layouts
-are made for that space. Because the video is already the picture, they rely on
-type, colour and a chapter bar instead of photos:
+third, and the summary gets about 390×375 points of reading room. Sixteen
+layouts are made for that space. Because the video is already the picture, they
+rely on type, colour and a chapter bar instead of photos.
 
-| Layout | Used for |
+Auto narrows the choice by the kind of video, then rotates: four interviews come
+out as Conversation, Velvet, Cover and Latitude rather than four copies of one
+page. When a layout comes round again it switches to a second colourway.
+
+| Kind of video | Layouts Auto rotates through |
 | --- | --- |
-| Rundown | explainers, reviews, podcasts |
-| Conversation | interviews |
-| Late Night | talk shows and junkets |
-| Lessons | advice, how-tos, frameworks |
-| Setlist | performances (pulls out the track list) |
-| Scene Study | film and scene breakdowns |
-| House Tour | home and studio tours |
-| Spotlight | profiles |
+| Explainers, reviews | Rundown, Contents, Folio, Numerals |
+| Interviews | Conversation, Velvet, Cover, Latitude |
+| Talk shows, junkets | Late Night, Riso Zine, Contents, Cover |
+| Advice, how-tos | Lessons, Planner, Latitude, Numerals |
+| Performances | Setlist (pulls out the track list), Riso Zine, Velvet |
+| Film breakdowns | Scene Study, Folio, Contents |
+| House tours | House Tour, Folio, Latitude |
+| Profiles | Spotlight, Cover, Velvet |
+
+You can also pick any one layout for all twenty.
 
 Each phone has a **Plain** switch to compare the layout with the answer as it
 reads today. Tapping a time moves the playhead and lights up that chapter. You

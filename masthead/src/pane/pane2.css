@@ -1,0 +1,631 @@
+/* Eight more phone-pane layouts. A .tone-1 wrapper gives each a second colourway,
+   so a layout that appears twice in a row still reads as a different page. */
+
+/* ---- Cover: fashion cover, Didone on a colour field ---- */
+.p-cover {
+  --paper: #f6d6d0;
+  --ink: #1a1214;
+  --accent: #b0122b;
+  --chip-bg: #1a1214;
+  --chip-fg: #f6d6d0;
+  --bar-a: #1a1214;
+  --bar-b: var(--accent);
+  --on: rgba(255, 255, 255, 0.45);
+}
+.tone-1 .p-cover {
+  --paper: #cfe0d4;
+  --ink: #0f1d17;
+  --accent: #1d5c3f;
+  --chip-fg: #cfe0d4;
+}
+.p-cover .cvr-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+.p-cover .cvr-mast span {
+  font: 400 30px/1 "Abril Fatface", "Bodoni Moda", serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  max-width: 70%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+.p-cover .cvr-mast b {
+  font: 700 10px/1.2 Inter, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: right;
+}
+.p-cover h1 {
+  font: italic 400 32px/1 "Playfair Display", serif;
+  color: var(--accent);
+}
+.p-cover .cvr-name {
+  font: 900 44px/0.92 "Playfair Display", serif;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.p-cover .cvr-rest {
+  margin-top: 6px;
+  font: italic 400 22px/1.1 "Playfair Display", serif;
+  color: var(--accent);
+}
+.p-cover .dek {
+  font-weight: 500;
+}
+.p-cover .cvr-lines {
+  list-style: none;
+  margin: 0;
+  padding: 4px var(--pad) 0;
+}
+.p-cover .cvr-lines li {
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+}
+.p-cover h3 {
+  font: 800 13px/1.25 Inter, sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.p-cover .cvr-lines p {
+  font: 15px/1.5 "Playfair Display", Georgia, serif;
+}
+.p-cover .pm-group {
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 18px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+/* ---- Riso: pink and blue overprint ---- */
+.p-riso {
+  --paper: #f4f0e6;
+  --ink: #1b2a7a;
+  --pink: #ff48b0;
+  --blue: #2c4bd8;
+  --chip-bg: var(--pink);
+  --chip-fg: #fff;
+  --bar-a: var(--blue);
+  --bar-b: var(--pink);
+  --on: #ffe3f2;
+}
+.tone-1 .p-riso {
+  --paper: #eef1e8;
+  --ink: #1d3a2c;
+  --pink: #ff6c2f;
+  --blue: #00897b;
+  --on: #ffe9dc;
+}
+.p-riso header {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.12) 0.6px, transparent 0.8px);
+  background-size: 4px 4px;
+}
+.p-riso .rs-kick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.p-riso .tape {
+  font: 400 11px/1 "Rubik Mono One", sans-serif;
+  background: rgba(255, 230, 120, 0.85);
+  color: #222;
+  padding: 6px 10px;
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
+}
+.p-riso .rs-src {
+  font: 400 16px/1 "Permanent Marker", cursive;
+  color: var(--pink);
+}
+.p-riso h1 {
+  position: relative;
+  font: 800 30px/1 Syne, sans-serif;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  mix-blend-mode: multiply;
+}
+.p-riso h1::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  transform: translate(2px, 2px);
+  color: var(--pink);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.p-riso .rs-names {
+  margin-top: 10px;
+  font: 400 17px/1.2 "Permanent Marker", cursive;
+  color: var(--pink);
+}
+.p-riso .dek {
+  color: #333;
+}
+.p-riso .rs-item {
+  position: relative;
+  margin: 12px var(--pad) 4px;
+  padding: 14px 14px 12px 54px;
+  background: #fff;
+  border: 2px solid var(--blue);
+}
+.p-riso .rs-item.r1 {
+  transform: rotate(0.6deg);
+  border-color: var(--pink);
+}
+.p-riso .rs-item.r2 {
+  transform: rotate(-0.5deg);
+}
+.p-riso .rs-n {
+  position: absolute;
+  left: 10px;
+  top: 8px;
+  font: 400 34px/1 "Rubik Mono One", sans-serif;
+  color: var(--pink);
+  mix-blend-mode: multiply;
+}
+.p-riso h3 {
+  font: 800 16px/1.2 Syne, sans-serif;
+  color: var(--blue);
+  margin-bottom: 5px;
+}
+.p-riso .rs-item p {
+  font-size: 14px;
+  color: #222;
+}
+.p-riso .pm-group {
+  font: 400 18px/1.2 "Permanent Marker", cursive;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--pink);
+}
+
+/* ---- Numerals: barber-shop outlined numbers ---- */
+.p-num {
+  --paper: #10302a;
+  --ink: #f1e9d8;
+  --gold: #d9a441;
+  --chip-bg: var(--gold);
+  --chip-fg: #10302a;
+  --bar-a: var(--gold);
+  --bar-b: #f1e9d8;
+  --bar-fg: #10302a;
+  --on: rgba(255, 255, 255, 0.07);
+}
+.tone-1 .p-num {
+  --paper: #f1e9d8;
+  --ink: #1d1a16;
+  --gold: #c0392b;
+  --chip-fg: #fff;
+  --bar-b: #1d1a16;
+  --bar-fg: #fff;
+  --on: rgba(0, 0, 0, 0.05);
+}
+.p-num .nm-kick {
+  display: flex;
+  justify-content: space-between;
+  font: 600 11px/1 "IBM Plex Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border-top: 3px double var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 7px 0;
+  margin-bottom: 12px;
+}
+.p-num h1 {
+  font: 400 40px/0.94 "League Gothic", "Bebas Neue", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+.p-num .dek {
+  opacity: 0.85;
+}
+.p-num .nm-item {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 8px;
+  padding: 14px var(--pad);
+  border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.p-num .nm-n {
+  font: 400 76px/0.8 "Bebas Neue", sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--gold);
+}
+.p-num h3 {
+  font: 400 21px/1.05 "Bebas Neue", sans-serif;
+  letter-spacing: 0.03em;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.p-num .nm-item p {
+  font-size: 14px;
+}
+.p-num .pm-group {
+  color: var(--gold);
+}
+
+/* ---- Contents: a table of contents with times for page numbers ---- */
+.p-toc {
+  --paper: #fff;
+  --ink: #111;
+  --accent: #1747ff;
+  --chip-bg: #eef1ff;
+  --chip-fg: var(--accent);
+  --bar-a: var(--accent);
+  --bar-b: #111;
+  --on: #f1f4ff;
+}
+.tone-1 .p-toc {
+  --paper: #111;
+  --ink: #f2f2f2;
+  --accent: #c6ff3d;
+  --chip-bg: #2a2a2a;
+  --bar-b: #f2f2f2;
+  --bar-fg: #111;
+  --on: #1d1d1d;
+}
+.p-toc .tc-word {
+  font: 800 50px/0.85 Syne, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.p-toc h1 {
+  font: 500 23px/1.15 "Space Grotesk", sans-serif;
+  letter-spacing: -0.01em;
+}
+.p-toc .dek {
+  font-family: "Space Grotesk", sans-serif;
+  opacity: 0.75;
+}
+.p-toc .tc-list {
+  margin: 0 var(--pad);
+  border-top: 2px solid var(--ink);
+}
+.p-toc .tc-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
+  font: 500 14px/1.3 "Space Grotesk", sans-serif;
+}
+.p-toc .tc-t {
+  flex: 1;
+}
+.p-toc .tc-p {
+  font: 700 13px/1 "Space Grotesk", sans-serif;
+  color: var(--accent);
+}
+.p-toc .tc-sec {
+  padding: 18px var(--pad) 6px;
+}
+.p-toc .tc-lab {
+  font: 700 11px/1 "Space Grotesk", sans-serif;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.p-toc .tc-lab span {
+  opacity: 0.4;
+}
+.p-toc h3 {
+  font: 700 18px/1.2 "Space Grotesk", sans-serif;
+  margin-bottom: 5px;
+}
+.p-toc .tc-sec p {
+  font-size: 14.5px;
+}
+.p-toc .pm-group {
+  color: var(--accent);
+  font-family: "Space Grotesk", sans-serif;
+}
+
+/* ---- Folio: ivory and forest, a drop cap ---- */
+.p-folio {
+  --paper: #f7f2e7;
+  --ink: #1f2a22;
+  --accent: #2e5b3c;
+  --chip-bg: #e4ead9;
+  --chip-fg: var(--accent);
+  --bar-a: var(--accent);
+  --bar-b: #a7b89a;
+  --on: #edf1e4;
+}
+.tone-1 .p-folio {
+  --paper: #eef2f7;
+  --ink: #18202c;
+  --accent: #26457a;
+  --chip-bg: #dde5f2;
+  --bar-b: #9fb0cc;
+  --on: #e3e9f3;
+}
+.p-folio .fo-run {
+  display: flex;
+  justify-content: space-between;
+  font: italic 400 13px/1 "DM Serif Display", serif;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 7px;
+  margin-bottom: 14px;
+}
+.p-folio h1 {
+  font: 400 29px/1.05 "DM Serif Display", serif;
+}
+.p-folio .dek {
+  font: italic 15px/1.45 "Libre Caslon Text", Georgia, serif;
+  color: #4a5149;
+}
+.p-folio .fo-sec {
+  padding: 16px var(--pad) 8px;
+}
+.p-folio .fo-lab {
+  font: 600 11px/1 Oswald, sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.p-folio h3 {
+  font: 400 21px/1.15 "DM Serif Display", serif;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.p-folio .fo-sec p {
+  font: 14.5px/1.6 "Libre Caslon Text", Georgia, serif;
+}
+.p-folio .fo-drop::first-letter {
+  float: left;
+  font: 400 54px/0.82 "DM Serif Display", serif;
+  color: var(--accent);
+  padding: 4px 5px 0 0;
+}
+.p-folio .pm-group {
+  font: italic 400 18px/1.2 "DM Serif Display", serif;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--accent);
+  border-top: 1px solid var(--accent);
+  padding-top: 10px;
+}
+
+/* ---- Velvet: plum and gold ---- */
+.p-velvet {
+  --paper: #2a0f2e;
+  --ink: #f3e6ef;
+  --gold: #e2b867;
+  --chip-bg: var(--gold);
+  --chip-fg: #2a0f2e;
+  --bar-a: var(--gold);
+  --bar-b: #8c5a86;
+  --bar-fg: #2a0f2e;
+  --on: rgba(255, 255, 255, 0.06);
+}
+.tone-1 .p-velvet {
+  --paper: #0d1f3a;
+  --ink: #e9eef8;
+  --gold: #e8c27a;
+  --chip-fg: #0d1f3a;
+  --bar-b: #5f7aa6;
+  --bar-fg: #0d1f3a;
+}
+.p-velvet header {
+  text-align: center;
+  padding-top: 20px;
+}
+.p-velvet .vv-mark {
+  font: 400 26px/1 "UnifrakturMaguntia", serif;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+.p-velvet h1 {
+  font: italic 400 30px/1.05 "Playfair Display", serif;
+}
+.p-velvet .vv-names {
+  margin-top: 10px;
+  font: 600 10.5px/1.4 Inter, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.p-velvet .dek {
+  font: 14.5px/1.5 "Libre Caslon Text", Georgia, serif;
+  opacity: 0.85;
+}
+.p-velvet .vv-sec {
+  padding: 16px var(--pad) 10px;
+  border-top: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+}
+.p-velvet .vv-n {
+  font: 400 14px/1 "Playfair Display", serif;
+  color: var(--gold);
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+.p-velvet h3 {
+  font: 700 19px/1.2 "Playfair Display", serif;
+  margin-bottom: 6px;
+}
+.p-velvet .vv-sec p {
+  font: 14.5px/1.55 "Libre Caslon Text", Georgia, serif;
+  opacity: 0.9;
+}
+.p-velvet blockquote {
+  font: italic 400 21px/1.2 "Playfair Display", serif;
+  color: var(--gold);
+  border: 0;
+  text-align: center;
+}
+.p-velvet .pm-group {
+  color: var(--gold);
+  text-align: center;
+}
+
+/* ---- Latitude: a giant initial, sky blue ---- */
+.p-lat {
+  --paper: #e5f0fa;
+  --ink: #0f2540;
+  --accent: #1f6fd1;
+  --chip-bg: #fff;
+  --chip-fg: var(--accent);
+  --bar-a: var(--accent);
+  --bar-b: #9cc3ee;
+  --on: #d4e6f8;
+}
+.tone-1 .p-lat {
+  --paper: #fbeee2;
+  --ink: #3a1d0e;
+  --accent: #d2602a;
+  --bar-b: #f0b48f;
+  --on: #f6e0cd;
+}
+.p-lat header {
+  position: relative;
+  overflow: hidden;
+  padding-top: 22px;
+}
+.p-lat .lt-big {
+  position: absolute;
+  right: -10px;
+  top: -26px;
+  font: 400 230px/1 "Instrument Serif", serif;
+  color: var(--accent);
+  opacity: 0.16;
+  pointer-events: none;
+}
+.p-lat .lt-kick {
+  position: relative;
+  font: 600 11px/1 Inter, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.p-lat h1 {
+  position: relative;
+  font: 400 30px/1.02 "Instrument Serif", serif;
+}
+.p-lat .dek {
+  position: relative;
+}
+.p-lat .lt-sec {
+  padding: 16px var(--pad) 8px;
+}
+.p-lat .lt-lab {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 600 11px/1 "IBM Plex Mono", monospace;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.p-lat .lt-lab span:first-child {
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  padding: 3px 7px;
+}
+.p-lat h3 {
+  font: 400 23px/1.08 "Instrument Serif", serif;
+  margin-bottom: 5px;
+}
+.p-lat .lt-sec p {
+  font-size: 14.5px;
+}
+.p-lat .pm-group {
+  color: var(--accent);
+}
+
+/* ---- Planner: dotted grid, handwriting, checkboxes ---- */
+.p-plan {
+  --paper: #fbfaf5;
+  --ink: #222;
+  --accent: #6b4fd8;
+  --chip-bg: #ece8ff;
+  --chip-fg: var(--accent);
+  --bar-a: var(--accent);
+  --bar-b: #c9bff5;
+  --on: #f3f0ff;
+  background-image: radial-gradient(#d8d4c8 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+.tone-1 .p-plan {
+  --accent: #16876f;
+  --chip-bg: #dff3ec;
+  --bar-b: #a6dccd;
+  --on: #e9f7f2;
+}
+.p-plan .pl-kick {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font: 600 11px/1.2 "IBM Plex Mono", monospace;
+  color: #777;
+  margin-bottom: 6px;
+}
+.p-plan .pl-kick span:first-child {
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.p-plan h1 {
+  font: 700 30px/1.02 Caveat, cursive;
+  color: var(--ink);
+}
+.p-plan .dek {
+  background: #fff;
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+}
+.p-plan .pl-cards {
+  display: grid;
+  gap: 10px;
+  padding: 6px var(--pad) 0;
+}
+.p-plan .pl-card {
+  background: #fff;
+  border: 1px solid #e3e0d6;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.p-plan .pl-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 18px/1 Caveat, cursive;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.p-plan .pl-box {
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+}
+.p-plan .pl-card.on .pl-box {
+  background: var(--accent);
+}
+.p-plan h3 {
+  font: 700 15.5px/1.25 Inter, sans-serif;
+  margin-bottom: 4px;
+}
+.p-plan .pl-card p {
+  font-size: 14px;
+  color: #333;
+}
+.p-plan .pm-group {
+  font: 700 22px/1.1 Caveat, cursive;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--accent);
+}

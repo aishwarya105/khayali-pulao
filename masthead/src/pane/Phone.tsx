@@ -34,7 +34,7 @@ export function PlainSummary({ text }: { text: string }) {
   );
 }
 
-export function Phone({ doc, text, layout, mode }: { doc: EditorialDoc; text: string; layout: PaneLayout; mode: "after" | "before" }) {
+export function Phone({ doc, text, layout, tone = 0, mode }: { doc: EditorialDoc; text: string; layout: PaneLayout; tone?: number; mode: "after" | "before" }) {
   const [t, setT] = useState(0);
   const [own, setOwn] = useState<"after" | "before" | null>(null);
   const view = own ?? mode;
@@ -92,7 +92,11 @@ export function Phone({ doc, text, layout, mode }: { doc: EditorialDoc; text: st
           </button>
         </div>
         <div className="ph-body" ref={body} onClick={seek}>
-          {view === "after" ? <Layout doc={doc} /> : <PlainSummary text={text} />}
+          {view === "after" ? (
+            <div className={`tone-${tone}`}>
+              <Layout doc={doc} />
+            </div>
+          ) : <PlainSummary text={text} />}
         </div>
         <div className="ph-foot">
           <div className="ph-ask">
