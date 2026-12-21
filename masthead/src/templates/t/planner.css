@@ -1,0 +1,152 @@
+.t-planner {
+  --ink: #1c1c28;
+  --paper: #fbfbf7;
+  --accent: #4b3cff;
+  --art-a: #4b3cff;
+  --art-c: #ffd84d;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: max(12.5px, 1cqi);
+  padding: 3cqi 3.5cqi;
+  background:
+    linear-gradient(rgba(75, 60, 255, 0.08) 1px, transparent 1px) 0 0 / 2cqi 2cqi,
+    linear-gradient(90deg, rgba(75, 60, 255, 0.08) 1px, transparent 1px) 0 0 / 2cqi 2cqi,
+    var(--paper);
+}
+.t-planner .pl-head {
+  display: grid;
+  grid-template-columns: 1fr 18cqi;
+  gap: 3cqi;
+  align-items: end;
+}
+.t-planner .pl-kicker {
+  font: 800 0.9cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.t-planner .pl-kicker span {
+  color: var(--ink);
+  opacity: 0.5;
+}
+.t-planner h1 {
+  font-family: Syne, Inter, sans-serif;
+  font-weight: 800;
+  font-size: var(--fs);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin: 0.8cqi 0 1cqi;
+}
+.t-planner .pl-dek {
+  font-size: 1.45cqi;
+  line-height: 1.35;
+  max-width: 64cqi;
+  margin: 0;
+}
+.t-planner .pl-pic {
+  border-radius: 50%;
+  border: 0.4cqi solid var(--ink);
+}
+.t-planner .pl-progress {
+  display: flex;
+  gap: 0.6cqi;
+  margin: 2cqi 0;
+}
+.t-planner .pl-progress span {
+  flex: 1;
+  height: 2.2cqi;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  font: 800 0.8cqi/1.9cqi Inter, sans-serif;
+  text-align: center;
+}
+.t-planner .pl-progress span:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+.t-planner .pl-intro {
+  font-size: 1.2cqi;
+  max-width: 80cqi;
+  margin-bottom: 1.6cqi;
+}
+.t-planner .pl-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 25cqi), 1fr));
+  gap: 1.6cqi;
+}
+.t-planner .pl-card {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 1cqi;
+  padding: 1.4cqi 1.6cqi;
+  box-shadow: 0.5cqi 0.5cqi 0 var(--ink);
+}
+.t-planner .pl-card.n0 { background: #ffd84d; }
+.t-planner .pl-card.n1 { background: #c9f2d8; }
+.t-planner .pl-card.n2 { background: #ffd0e4; }
+.t-planner .pl-card.n3 { background: #cfe0ff; }
+.t-planner .pl-label {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  font: 800 0.8cqi Inter, sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3cqi 0.7cqi;
+  border-radius: 99px;
+  margin-bottom: 0.8cqi;
+}
+.t-planner .pl-card h3 {
+  font-family: Syne, sans-serif;
+  font-weight: 700;
+  font-size: 1.7cqi;
+  line-height: 1.1;
+  margin-bottom: 0.6cqi;
+}
+.t-planner .pl-card ul {
+  list-style: none;
+  padding: 0;
+}
+.t-planner .pl-card li {
+  padding-left: 1.5em;
+  position: relative;
+}
+.t-planner .pl-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  width: 0.95em;
+  height: 0.95em;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+}
+.t-planner .pl-motto {
+  margin-top: 2.4cqi;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 1cqi;
+  padding: 1.8cqi 2.2cqi;
+  font: 700 1.9cqi/1.2 Syne, sans-serif;
+}
+.t-planner .pl-motto span {
+  display: block;
+  font: 800 0.8cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 0.5cqi;
+}
+@container (max-width: 760px) {
+  .t-planner { padding: 5cqi; }
+  .t-planner .pl-head { grid-template-columns: 1fr; }
+  .t-planner .pl-pic { width: 40cqi; }
+  .t-planner .pl-kicker, .t-planner .pl-label, .t-planner .pl-motto span { font-size: 2.4cqi; }
+  .t-planner h1 { font-size: calc(var(--fs) * 2); }
+  .t-planner .pl-dek, .t-planner .pl-intro { font-size: 4cqi; }
+  .t-planner .pl-progress span { height: 5cqi; font-size: 2.4cqi; line-height: 4.4cqi; }
+  .t-planner .pl-card { padding: 4cqi; }
+  .t-planner .pl-board { grid-template-columns: 1fr 1fr; gap: 3cqi; }
+  .t-planner .pl-card h3 { font-size: 5cqi; }
+  .t-planner .pl-motto { font-size: 5cqi; }
+}

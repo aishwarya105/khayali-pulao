@@ -1,0 +1,169 @@
+.t-hitlist {
+  --ink: #111;
+  --paper: #fff;
+  --accent: #e4002b;
+  --hl-y: #ffd400;
+  --art-c: #ffd400;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: max(12.5px, 0.98cqi);
+  padding: 2.4cqi 2.8cqi 0;
+}
+.t-hitlist .hl-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2.4cqi;
+  align-items: center;
+  border-top: 1.2cqi solid var(--ink);
+  border-bottom: 0.3cqi solid var(--ink);
+  padding: 1.6cqi 0;
+}
+.t-hitlist .hl-flag {
+  background: var(--accent);
+  color: #fff;
+  padding: 1cqi 1.6cqi 1.2cqi;
+  transform: rotate(-3deg);
+  box-shadow: 0.6cqi 0.6cqi 0 var(--hl-y);
+}
+.t-hitlist .hl-flag span {
+  display: block;
+  font: italic 700 1.4cqi "Playfair Display", serif;
+}
+.t-hitlist .hl-flag b {
+  display: block;
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  font-size: 5.4cqi;
+  line-height: 0.85;
+  text-transform: uppercase;
+}
+.t-hitlist .hl-kicker {
+  font: 800 0.85cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.t-hitlist h1 {
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: var(--fs);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0.4cqi 0 0.6cqi;
+}
+.t-hitlist .hl-titles p {
+  margin: 0;
+  font-size: 1.25cqi;
+  max-width: 70cqi;
+}
+.t-hitlist .hl-lead {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2.4cqi;
+  margin: 2cqi 0;
+  align-items: center;
+}
+.t-hitlist .hl-lead h2 {
+  font-family: Anton, sans-serif;
+  font-size: 4.4cqi;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.t-hitlist .hl-lead p {
+  font-size: 1.3cqi;
+  line-height: 1.45;
+  margin-top: 1cqi;
+}
+.t-hitlist .hl-rank {
+  font-family: "Rubik Mono One", sans-serif;
+  font-size: 1.4cqi;
+  color: var(--accent);
+}
+.t-hitlist .hl-lead .hl-rank {
+  font-size: 3cqi;
+  display: inline-block;
+  background: var(--hl-y);
+  color: var(--ink);
+  padding: 0 0.8cqi;
+  margin-bottom: 0.8cqi;
+}
+.t-hitlist .hl-credit {
+  font: italic 500 1.05cqi "Playfair Display", serif;
+  margin-top: 0.3cqi;
+}
+.t-hitlist .hl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.8cqi 1.6cqi;
+  border-top: 0.3cqi solid var(--ink);
+  padding-top: 1.8cqi;
+}
+.t-hitlist .hl-card {
+  position: relative;
+}
+.t-hitlist .hl-card .hl-rank {
+  position: absolute;
+  top: 0.6cqi;
+  left: 0.6cqi;
+  background: var(--paper);
+  padding: 0.2cqi 0.6cqi;
+  z-index: 2;
+}
+.t-hitlist .hl-card.c1 .hl-rank { background: var(--hl-y); color: var(--ink); }
+.t-hitlist .hl-card.c3 .hl-rank { background: var(--ink); color: #fff; }
+.t-hitlist .hl-card h3 {
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: 1.6cqi;
+  line-height: 1.05;
+  text-transform: uppercase;
+  margin-top: 0.8cqi;
+}
+.t-hitlist .hl-card p {
+  font-size: max(12px, 0.95cqi);
+  line-height: 1.45;
+  margin-top: 0.4cqi;
+}
+.t-hitlist .hl-card.c2 h3 { color: var(--accent); }
+.t-hitlist .hl-rest {
+  border-top: 0.3cqi solid var(--ink);
+  margin-top: 1.6cqi;
+  padding: 1.4cqi 0;
+  font-size: 1.15cqi;
+}
+.t-hitlist .hl-rest:not(:has(p, li)) {
+  display: none;
+}
+.t-hitlist .hl-rest .sec-h {
+  font-family: Oswald, sans-serif;
+  text-transform: uppercase;
+  font-size: 1.6cqi;
+}
+.t-hitlist .hl-ticker {
+  margin: 0 -2.8cqi;
+  background: var(--ink);
+  color: var(--hl-y);
+  padding: 0.8cqi 2.8cqi;
+  display: flex;
+  gap: 2cqi;
+  overflow: hidden;
+  white-space: nowrap;
+  font: 800 0.85cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@container (max-width: 760px) {
+  .t-hitlist { padding: 4cqi 4cqi 0; }
+  .t-hitlist .hl-head, .t-hitlist .hl-lead { grid-template-columns: 1fr; }
+  .t-hitlist .hl-flag { justify-self: start; }
+  .t-hitlist .hl-flag span { font-size: 3.4cqi; }
+  .t-hitlist .hl-flag b { font-size: 12cqi; }
+  .t-hitlist .hl-kicker, .t-hitlist .hl-ticker { font-size: 2.3cqi; }
+  .t-hitlist h1 { font-size: calc(var(--fs) * 2); }
+  .t-hitlist .hl-titles p, .t-hitlist .hl-lead p, .t-hitlist .hl-rest { font-size: 3.8cqi; }
+  .t-hitlist .hl-lead h2 { font-size: 10cqi; }
+  .t-hitlist .hl-rank, .t-hitlist .hl-lead .hl-rank { font-size: 4.5cqi; }
+  .t-hitlist .hl-credit { font-size: 3.6cqi; }
+  .t-hitlist .hl-grid { grid-template-columns: 1fr 1fr; gap: 5cqi 4cqi; }
+  .t-hitlist .hl-card h3 { font-size: 4.6cqi; }
+}

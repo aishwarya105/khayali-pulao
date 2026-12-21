@@ -1,5 +1,7 @@
 # Khayali Pulao 🍚💭
 
+> **Also in this repo:** [`masthead/`](masthead/) is a separate web app that turns chatbot replies into magazine spreads. See its README.
+
 A voice-first thought partner. Speak (or type) freely — books you want to read,
 skills to learn, messages to send, work to do, things you're feeling — and the
 app synthesizes that raw stream into structured items, **learns who you are over

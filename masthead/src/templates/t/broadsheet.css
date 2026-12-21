@@ -1,0 +1,195 @@
+.t-broadsheet {
+  --ink: #121212;
+  --paper: #f6f3ec;
+  --accent: #121212;
+  --art-a: #8a8a8a;
+  font-family: "Libre Caslon Text", Georgia, serif;
+  padding: 2.5cqi 3.5cqi 3cqi;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.015), rgba(0, 0, 0, 0.03));
+}
+.t-broadsheet .bs-ears {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85cqi;
+  font-style: italic;
+}
+.t-broadsheet .bs-name {
+  font-family: "UnifrakturMaguntia", "Old English Text MT", serif;
+  font-size: 7.6cqi;
+  line-height: 1.05;
+  text-align: center;
+  margin: 0.4cqi 0 0.6cqi;
+}
+.t-broadsheet .bs-dateline {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid;
+  border-bottom: 3px double;
+  padding: 0.4cqi 0;
+  font: 600 0.8cqi Inter, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.t-broadsheet .bs-front {
+  display: grid;
+  grid-template-columns: 2.3fr 1fr;
+  gap: 2.4cqi;
+  margin-top: 2cqi;
+  border-bottom: 1px solid;
+  padding-bottom: 2cqi;
+}
+.t-broadsheet .bs-kicker {
+  font: 700 0.85cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.6cqi;
+}
+.t-broadsheet h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: var(--fs);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+.t-broadsheet .bs-dek {
+  font-size: 1.5cqi;
+  line-height: 1.35;
+  margin: 1cqi 0 0.8cqi;
+  font-style: italic;
+}
+.t-broadsheet .bs-by {
+  font: 700 0.75cqi Inter, sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.2cqi;
+}
+.t-broadsheet .bs-cap {
+  font-size: 0.85cqi;
+  font-style: italic;
+  margin: 0.5cqi 0 0;
+  opacity: 0.8;
+  text-transform: capitalize;
+}
+.t-broadsheet .bs-side {
+  border-left: 1px solid;
+  padding-left: 2.4cqi;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6cqi;
+}
+.t-broadsheet .bs-side h3 {
+  font: 800 0.85cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-bottom: 2px solid;
+  padding-bottom: 0.4cqi;
+  margin-bottom: 0.8cqi;
+}
+.t-broadsheet .bs-box ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: max(12.5px, 1.05cqi);
+}
+.t-broadsheet .bs-box li {
+  padding: 0.5cqi 0 0.5cqi 1.2cqi;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+.t-broadsheet .bs-box li::before {
+  content: "■";
+  position: absolute;
+  left: 0;
+  font-size: 0.6em;
+  top: 0.95em;
+}
+.t-broadsheet .bs-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 1cqi;
+  padding: 0.4cqi 0;
+  border-bottom: 1px dotted rgba(0, 0, 0, 0.35);
+}
+.t-broadsheet .bs-stat b {
+  font-family: "Playfair Display", serif;
+  font-size: 2.4cqi;
+  font-weight: 900;
+  min-width: 7cqi;
+}
+.t-broadsheet .bs-stat span {
+  font-size: 0.95cqi;
+  line-height: 1.25;
+}
+.t-broadsheet .bs-quote {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 1.6cqi;
+  line-height: 1.25;
+}
+.t-broadsheet .bs-body {
+  columns: 4;
+  column-gap: 2cqi;
+  column-rule: 1px solid rgba(0, 0, 0, 0.3);
+  margin-top: 2cqi;
+  font-size: max(12.5px, 1.02cqi);
+  line-height: 1.45;
+  text-align: justify;
+}
+.t-broadsheet .bs-body .sec-h {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 1.35cqi;
+  text-align: left;
+  line-height: 1.15;
+  margin: 0.8em 0 0.4em;
+  break-after: avoid;
+}
+.t-broadsheet .bs-body .sec:first-child .sec-h {
+  margin-top: 0;
+}
+.t-broadsheet .bs-body .pullquote {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.5cqi;
+  line-height: 1.2;
+  text-align: center;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  padding: 0.8cqi 0;
+  margin: 1cqi 0;
+}
+.t-broadsheet .bs-body pre.code {
+  font-size: 0.72em;
+  white-space: pre-wrap;
+}
+.t-broadsheet .bs-foot {
+  margin-top: 2cqi;
+  border-top: 3px double;
+  padding-top: 0.5cqi;
+  text-align: center;
+  font: 600 0.75cqi Inter, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@container (max-width: 760px) {
+  .t-broadsheet { padding: 4cqi; }
+  .t-broadsheet .bs-ears, .t-broadsheet .bs-dateline, .t-broadsheet .bs-kicker, .t-broadsheet .bs-by, .t-broadsheet .bs-foot, .t-broadsheet .bs-side h3 { font-size: 2.2cqi; }
+  .t-broadsheet .bs-dateline span:last-child { display: none; }
+  .t-broadsheet .bs-name { font-size: 12cqi; }
+  .t-broadsheet .bs-front { grid-template-columns: 1fr; }
+  .t-broadsheet h1 { font-size: calc(var(--fs) * 2); }
+  .t-broadsheet .bs-dek { font-size: 4cqi; }
+  .t-broadsheet .bs-side { border-left: 0; padding-left: 0; }
+  .t-broadsheet .bs-stat b { font-size: 6cqi; min-width: 18cqi; }
+  .t-broadsheet .bs-stat span, .t-broadsheet .bs-cap { font-size: 3cqi; }
+  .t-broadsheet .bs-quote { font-size: 4.5cqi; }
+  .t-broadsheet .bs-body { columns: 1; }
+  .t-broadsheet .bs-body .sec-h { font-size: 4.5cqi; }
+  .t-broadsheet .bs-body .pullquote { font-size: 4.5cqi; }
+}
+.t-broadsheet .bs-body li,
+.t-broadsheet .bs-body td {
+  text-align: left;
+}

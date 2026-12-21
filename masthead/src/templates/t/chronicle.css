@@ -1,0 +1,163 @@
+.t-chronicle {
+  --ink: #2a2118;
+  --paper: #efe5d2;
+  --accent: #8c3b1f;
+  --art-a: #8c3b1f;
+  --art-c: #e2d3b6;
+  font-family: "Libre Caslon Text", Georgia, serif;
+  font-size: max(13px, 1.08cqi);
+  padding: 3.5cqi 4cqi 3cqi;
+  background-image: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.45), transparent 60%), radial-gradient(ellipse at 80% 90%, rgba(120, 80, 30, 0.12), transparent 60%);
+}
+.t-chronicle .ch-head {
+  text-align: center;
+  max-width: 80cqi;
+  margin: 0 auto 3cqi;
+}
+.t-chronicle .ch-kicker {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  padding: 0.5cqi 0;
+  font: 600 0.8cqi Inter, sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.t-chronicle h1 {
+  font-family: "DM Serif Display", serif;
+  font-size: var(--fs);
+  line-height: 0.95;
+  margin: 2cqi 0 1.2cqi;
+  letter-spacing: -0.01em;
+}
+.t-chronicle .ch-dek {
+  font-style: italic;
+  font-size: 1.6cqi;
+  line-height: 1.35;
+}
+.t-chronicle .ch-intro {
+  text-align: left;
+  columns: 2;
+  column-gap: 3cqi;
+  margin-top: 1.6cqi;
+}
+.t-chronicle .dropcap::first-letter {
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  color: var(--accent);
+}
+.t-chronicle .ch-line {
+  list-style: none;
+  margin: 0;
+  padding: 1cqi 0;
+  position: relative;
+}
+.t-chronicle .ch-line::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  transform: translateX(-1px);
+}
+.t-chronicle .ch-line li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6cqi;
+  margin: 0 0 3cqi;
+  position: relative;
+  align-items: start;
+}
+.t-chronicle .ch-line li::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 1.6cqi;
+  width: 1.6cqi;
+  height: 1.6cqi;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--accent);
+  transform: translateX(-50%);
+}
+.t-chronicle .ch-date {
+  font-family: "DM Serif Display", serif;
+  font-size: 5.4cqi;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+.t-chronicle li.l .ch-date {
+  text-align: right;
+  order: 1;
+}
+.t-chronicle li.l .ch-card {
+  order: 2;
+}
+.t-chronicle li.r .ch-date {
+  order: 2;
+}
+.t-chronicle li.r .ch-card {
+  order: 1;
+  text-align: right;
+}
+.t-chronicle .ch-card h3 {
+  font-family: "DM Serif Display", serif;
+  font-size: 2cqi;
+  line-height: 1.1;
+  margin: 0.6cqi 0 0.5cqi;
+}
+.t-chronicle .ch-card .pic {
+  margin-bottom: 0.6cqi;
+  border: 0.5cqi solid #fffaf0;
+  box-shadow: 0 0.4cqi 1.2cqi rgba(60, 40, 10, 0.3);
+}
+.t-chronicle li.r .ch-card .pic {
+  transform: rotate(1.2deg);
+}
+.t-chronicle li.l .ch-card .pic {
+  transform: rotate(-1deg);
+}
+.t-chronicle .ch-after {
+  max-width: 70cqi;
+  margin: 2cqi auto 0;
+}
+.t-chronicle .ch-after .sec-h {
+  font-family: "DM Serif Display", serif;
+  font-size: 2cqi;
+}
+.t-chronicle .ch-coda {
+  max-width: 64cqi;
+  margin: 3cqi auto 0;
+  text-align: center;
+  font-family: "DM Serif Display", serif;
+  font-style: italic;
+  font-size: 2.3cqi;
+  line-height: 1.2;
+  color: var(--accent);
+}
+.t-chronicle .ch-coda::before,
+.t-chronicle .ch-coda::after {
+  content: "❦";
+  display: block;
+  font-size: 0.7em;
+  margin: 0.6cqi 0;
+  font-style: normal;
+}
+@container (max-width: 760px) {
+  .t-chronicle { padding: 5cqi; }
+  .t-chronicle .ch-kicker { font-size: 2.2cqi; }
+  .t-chronicle h1 { font-size: calc(var(--fs) * 2); }
+  .t-chronicle .ch-dek { font-size: 4.2cqi; }
+  .t-chronicle .ch-intro { columns: 1; }
+  .t-chronicle .ch-line::before { left: 2cqi; }
+  .t-chronicle .ch-line li { grid-template-columns: 1fr; gap: 1cqi; padding-left: 7cqi; }
+  .t-chronicle .ch-line li::after { left: 2cqi; top: 3cqi; width: 4cqi; height: 4cqi; }
+  .t-chronicle li .ch-date, .t-chronicle li.l .ch-date, .t-chronicle li.r .ch-date { order: 0; text-align: left; font-size: 11cqi; }
+  .t-chronicle li .ch-card, .t-chronicle li.r .ch-card { order: 1; text-align: left; }
+  .t-chronicle .ch-card h3 { font-size: 5.5cqi; }
+  .t-chronicle .ch-coda { font-size: 5.5cqi; }
+}

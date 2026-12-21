@@ -1,0 +1,415 @@
+:root {
+  --ui-ink: #1b1a18;
+  --ui-mute: #6f6a62;
+  --ui-line: #dcd7ce;
+  --ui-bg: #f7f5f1;
+  --ui-desk: #e3dfd8;
+  --ui-red: #e8322a;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--ui-desk);
+  color: var(--ui-ink);
+  font: 14px/1.45 Inter, system-ui, sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: var(--ui-ink);
+  color: #fff;
+  flex-shrink: 0;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.logo {
+  font: italic 600 26px/1 "Bodoni Moda", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+.tag {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b9b2a6;
+}
+.bar-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.bar .btn.ghost {
+  border-color: #4a4741;
+  color: #fff;
+}
+.bar .btn.ghost:hover {
+  background: #2e2c28;
+}
+
+.btn {
+  border: 1px solid var(--ui-ink);
+  background: var(--ui-ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--ui-ink);
+  border-color: var(--ui-line);
+}
+.btn.ghost:hover {
+  background: #fff;
+}
+.btn.primary {
+  background: var(--ui-red);
+  border-color: var(--ui-red);
+}
+.btn.primary:hover {
+  filter: brightness(1.05);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.btn.icon {
+  padding: 7px 11px;
+}
+
+.work {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.panel {
+  width: 360px;
+  flex-shrink: 0;
+  background: var(--ui-bg);
+  border-right: 1px solid var(--ui-line);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ui-mute);
+}
+.field em {
+  font-style: normal;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid var(--ui-line);
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  outline: none;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--ui-ink);
+}
+.field.grow {
+  flex: 1;
+  min-height: 240px;
+}
+.field.grow textarea {
+  flex: 1;
+  resize: none;
+  font: 12.5px/1.55 "IBM Plex Mono", ui-monospace, monospace;
+}
+.ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.hint {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ui-mute);
+  flex-basis: 100%;
+}
+.err {
+  margin: 0;
+  color: #b4231c;
+  font-size: 12px;
+  flex-basis: 100%;
+}
+.tweaks summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ui-mute);
+}
+.tweaks[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.detected {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ui-mute);
+}
+
+.desk {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.strip {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--ui-desk) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ui-line);
+  scrollbar-width: thin;
+  flex-shrink: 0;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  text-align: left;
+  flex-shrink: 0;
+}
+.chip b {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.2;
+}
+.chip small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--ui-mute);
+  line-height: 1.2;
+}
+.chip.on {
+  border-color: var(--ui-ink);
+  box-shadow: inset 0 0 0 1px var(--ui-ink);
+}
+.sw {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+.sw.auto {
+  display: grid;
+  place-items: center;
+  background: var(--ui-ink);
+  color: #ffd23f;
+  font-size: 14px;
+}
+.sheet-wrap {
+  padding: 24px clamp(10px, 3vw, 40px) 40px;
+}
+.sheet {
+  max-width: 1240px;
+  margin: 0 auto;
+  /* Lets each template's container queries also restyle its own root. */
+  container-type: inline-size;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 18px 50px -12px rgba(0, 0, 0, 0.35);
+}
+.colophon {
+  max-width: 1240px;
+  margin: 14px auto 0;
+  font-size: 11.5px;
+  color: var(--ui-mute);
+  text-align: center;
+}
+.is-reading .sheet-wrap {
+  padding-top: 32px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 15, 0.45);
+  display: grid;
+  place-items: center;
+  z-index: 100;
+  padding: 16px;
+}
+.modal-card {
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--ui-bg);
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+}
+.modal-card h2 {
+  margin: 0;
+  font: italic 600 26px "Bodoni Moda", serif;
+}
+.modal-card h3 {
+  margin: 8px 0 0;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--ui-mute);
+}
+.radios {
+  display: grid;
+  gap: 6px;
+}
+.radio {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 11px;
+  border: 1px solid var(--ui-line);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+.radio.on {
+  border-color: var(--ui-ink);
+}
+.radio b {
+  display: block;
+  font-size: 13px;
+}
+.radio small {
+  color: var(--ui-mute);
+  font-size: 12px;
+}
+.modal-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ui-ink);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  z-index: 200;
+}
+
+@media (max-width: 860px) {
+  .app {
+    height: auto;
+    min-height: 100vh;
+  }
+  .work {
+    flex-direction: column;
+  }
+  .panel {
+    width: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--ui-line);
+  }
+  .field.grow {
+    min-height: 200px;
+  }
+  .desk {
+    overflow: visible;
+  }
+  .tag {
+    display: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 8mm;
+  }
+  html,
+  body {
+    background: #fff;
+  }
+  [data-noprint] {
+    display: none !important;
+  }
+  .app,
+  .work,
+  .desk {
+    display: block;
+    height: auto;
+    overflow: visible;
+  }
+  .sheet-wrap {
+    padding: 0;
+  }
+  .sheet {
+    box-shadow: none;
+    max-width: none;
+  }
+  .mag {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

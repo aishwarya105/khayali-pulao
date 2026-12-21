@@ -1,0 +1,136 @@
+.t-interview {
+  --ink: #2b0f12;
+  --paper: #f3ece1;
+  --accent: #7b1e26;
+  --art-a: #7b1e26;
+  font-family: "Libre Caslon Text", Georgia, serif;
+  font-size: max(13px, 1.1cqi);
+  padding-bottom: 3cqi;
+}
+.t-interview .qa-open {
+  display: grid;
+  grid-template-columns: 1.15fr 1.1fr 0.9fr;
+  min-height: 34cqi;
+  background: var(--accent);
+  color: var(--paper);
+}
+.t-interview .qa-mark {
+  font-family: "Bodoni Moda", serif;
+  font-size: 15cqi;
+  line-height: 0.8;
+  padding: 3cqi 0 0 3cqi;
+  position: relative;
+}
+.t-interview .qa-mark span {
+  display: block;
+  font-weight: 500;
+}
+.t-interview .qa-mark span:last-child {
+  padding-left: 9cqi;
+}
+.t-interview .qa-mark i {
+  position: absolute;
+  left: 8.5cqi;
+  top: 11cqi;
+  font-size: 0.6em;
+  font-style: italic;
+  color: #e7b9a6;
+}
+.t-interview .qa-titles {
+  padding: 3.5cqi 2.5cqi 2.5cqi;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.t-interview .qa-kicker,
+.t-interview .qa-count {
+  font: 700 0.8cqi Inter, sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.t-interview h1 {
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: var(--fs);
+  line-height: 0.98;
+  margin: 1cqi 0;
+}
+.t-interview .qa-dek {
+  font-size: 1.35cqi;
+  line-height: 1.35;
+}
+.t-interview .qa-portrait {
+  --paper: #f3ece1;
+  height: 100%;
+}
+.t-interview .qa-body {
+  max-width: 78cqi;
+  margin: 0 auto;
+  padding: 3.5cqi 3cqi 0;
+}
+.t-interview .qa-intro {
+  font-size: 1.35cqi;
+  line-height: 1.5;
+  font-style: italic;
+  border-bottom: 1px solid var(--accent);
+  margin-bottom: 2cqi;
+  padding-bottom: 1cqi;
+}
+.t-interview .qa-pair {
+  margin-bottom: 2.2cqi;
+}
+.t-interview .qa-q,
+.t-interview .qa-a {
+  display: grid;
+  grid-template-columns: 3.6cqi 1fr;
+}
+.t-interview .qa-q {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 700;
+  font-size: 1.6cqi;
+  line-height: 1.25;
+  color: var(--accent);
+  margin-bottom: 0.6cqi;
+}
+.t-interview .qa-a {
+  line-height: 1.6;
+}
+.t-interview .qa-l {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 700;
+  font-size: 1.6cqi;
+  line-height: 1.25;
+  color: var(--accent);
+}
+.t-interview .qa-a .qa-l {
+  color: var(--ink);
+  opacity: 0.4;
+}
+.t-interview .qa-pq {
+  margin: 3cqi -6cqi;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 2.6cqi;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--accent);
+  padding: 2cqi 0;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+}
+@container (max-width: 760px) {
+  .t-interview .qa-open { grid-template-columns: 1fr; }
+  .t-interview .qa-mark { font-size: 28cqi; }
+  .t-interview .qa-mark span:last-child { padding-left: 18cqi; }
+  .t-interview .qa-mark i { left: 16cqi; top: 20cqi; }
+  .t-interview .qa-portrait { aspect-ratio: 4/3; }
+  .t-interview .qa-kicker, .t-interview .qa-count { font-size: 2.3cqi; }
+  .t-interview h1 { font-size: calc(var(--fs) * 2.2); }
+  .t-interview .qa-dek, .t-interview .qa-intro { font-size: 4cqi; }
+  .t-interview .qa-body { padding: 6cqi 5cqi 0; }
+  .t-interview .qa-q, .t-interview .qa-a { grid-template-columns: 8cqi 1fr; }
+  .t-interview .qa-q, .t-interview .qa-l { font-size: 4.6cqi; }
+  .t-interview .qa-pq { margin: 5cqi 0; font-size: 6cqi; }
+}
